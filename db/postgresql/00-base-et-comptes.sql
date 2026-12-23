@@ -1,7 +1,8 @@
 -- =====================================================================
 -- Crée la base et les deux comptes techniques.
 -- À lancer une seule fois avec psql, avec un compte administrateur.
--- Les mots de passe sont fournis au lancement (voir README.md).
+-- Les mots de passe sont fournis au lancement, jamais écrits ici.
+-- Ils sont provisoires : les remplacer aussitôt (voir README.md).
 -- =====================================================================
 
 -- Compte qui crée et modifie la structure (utilisé par Flyway)
