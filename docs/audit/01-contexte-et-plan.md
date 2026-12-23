@@ -36,7 +36,7 @@ La sécurité n'est pas citée dans la demande. Elle est ajoutée car l'applicat
 - Les tests d'intrusion : ils relèvent d'une mission de sécurité dédiée. Les failles visibles dans le code sont tout de même signalées.
 - L'infrastructure de production, qui n'est pas décrite dans les éléments fournis
 
-**Limites de l'analyse :** l'audit s'appuie sur le dépôt. Aucun chiffre de production n'a été fourni. Les risques liés à la volumétrie sont donc déduits de la conception de l'application, et non mesurés.
+**Limites de l'analyse :** l'audit s'appuie sur le dépôt et sur l'utilisation de l'application dans un environnement de test. Aucun chiffre de production n'a été fourni. Les risques liés à la volumétrie sont donc déduits de la conception de l'application, et non mesurés.
 
 **Informations pertinentes à demander à LiVrai :** nombre de clients, nombre de commandes par jour, croissance prévue, périodes de pic, incidents connus et niveau de disponibilité souhaité.
 

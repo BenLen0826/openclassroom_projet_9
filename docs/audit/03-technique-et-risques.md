@@ -46,7 +46,7 @@ Un utilisateur possède zéro ou plusieurs livraisons, reliées par `delivery.us
 ## 2. Points forts
 
 1. **Un découpage en couches lisible.** Les écrans, les traitements et l'accès aux données sont séparés. Le code est court, donc le comportement actuel est facile à comprendre et à reprendre.
-2. **Un modèle de données simple et relié.** Les deux tables ont une clé étrangère et des index sur l'email et le client. Les données existantes seront faciles à migrer.
+2. **Un modèle de données simple et relié.** Les deux tables ont une clé étrangère et des index sur l'email et le client. Les données existantes seront faciles à extraire.
 3. **De bons réflexes de protection.** Un texte malveillant saisi dans un formulaire ne peut pas modifier les requêtes envoyées à la base (injection SQL). Dans les tableaux, il est affiché comme du simple texte et n'est pas exécuté par le navigateur (faille XSS).
 
 ## 3. Limites et risques majeurs
