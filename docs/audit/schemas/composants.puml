@@ -1,0 +1,44 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+}
+
+component "Navigateur web" as NAV
+
+node "Serveur Tomcat 8.5 (app.war)" {
+  package "Contrôle et logique métier" {
+    component "AuthenticationFilter\n(connexion et rôle)" as F
+    component "Servlets\n(requêtes HTTP + règles métier)" as S
+  }
+  package "Présentation" {
+    component "Pages JSP + JSTL" as J
+  }
+  package "Accès aux données" {
+    component "UserDao / DeliveryDao\n(SQL via JDBC)" as D
+  }
+}
+
+database "MySQL 8 : livrai\n(user, delivery)" as DB
+
+NAV --> F : HTTP
+F --> S : requête autorisée
+F --> D : lit l'utilisateur
+S --> J : transmet les données
+S --> D : lit et écrit
+D --> DB : JDBC, localhost:3306
+
+legend bottom
+  Flèche : le composant de départ utilise celui d'arrivée
+  Les objets User et Delivery transportent les données entre les couches
+endlegend
+@enduml
