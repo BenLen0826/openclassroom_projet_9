@@ -7,7 +7,6 @@ Structure de données de la nouvelle application LiVrai. Scripts testés avec Po
 | 1 | `00-base-et-comptes.sql` | Crée la base et les deux comptes techniques | Administrateur PostgreSQL |
 | 2 | `V1__creer_tables.sql` | Crée les tables, relations et contraintes | `livrai_migration` |
 | 3 | `V2__creer_index_et_droits.sql` | Ajoute les index et les droits de l'application | `livrai_migration` |
-| 4 | `donnees-demo.sql` | Ajoute des données fictives, en développement seulement | `livrai_migration` |
 
 ## Installation
 
@@ -17,7 +16,6 @@ Remplacer les deux mots de passe, puis lancer depuis ce dossier :
 psql -U postgres -v ON_ERROR_STOP=1 -v mdp_migration=MOT_DE_PASSE_1 -v mdp_app=MOT_DE_PASSE_2 -f 00-base-et-comptes.sql
 psql -U livrai_migration -d livrai -v ON_ERROR_STOP=1 -f V1__creer_tables.sql
 psql -U livrai_migration -d livrai -v ON_ERROR_STOP=1 -f V2__creer_index_et_droits.sql
-psql -U livrai_migration -d livrai -v ON_ERROR_STOP=1 -f donnees-demo.sql
 ```
 
 Cette installation manuelle sert à tester les scripts. Pour l'application, seul le script `00` est lancé à la main : Flyway applique ensuite `V1` et `V2` sur la base vide.
