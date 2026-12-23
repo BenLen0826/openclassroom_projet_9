@@ -1,0 +1,76 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+hide circle
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam class {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+entity utilisateur {
+  * id <<PK>>
+  --
+  * email : unique
+  mot_de_passe_empreinte
+  * nom, prenom
+  * role
+  * administrateur, actif
+  * jetons_valides_depuis
+  * cree_le
+}
+entity client {
+  * id <<PK>>
+  --
+  * utilisateur_id <<FK>> : unique
+  * raison_sociale
+  siret : unique
+  telephone
+  * adresse (rue, code postal, ville)
+  * mode_gestion
+  conditions_acceptees_le
+  * cree_le
+}
+entity livraison {
+  * id <<PK>>
+  --
+  * client_id <<FK>>
+  * volume_m3, poids_kg
+  * depart (rue, code postal, ville)
+  * arrivee (rue, code postal, ville)
+  * date_souhaitee
+  * statut
+  motif_refus
+  * cree_le, version
+}
+entity livraison_etape {
+  * id <<PK>>
+  --
+  * livraison_id <<FK>>
+  * utilisateur_id <<FK>>
+  * statut
+  * survenue_le
+}
+entity facture {
+  * id <<PK>>
+  --
+  * numero : unique
+  * livraison_id, client_id <<FK>>
+  * montant_ht, taux_tva, montant_ttc
+  * copie des informations du client
+  * emise_le
+  * emise_par <<FK>>
+}
+utilisateur ||--o| client : se connecte
+client ||--o{ livraison : commande
+livraison ||--|{ livraison_etape : historique
+livraison ||--o| facture : est facturée
+utilisateur ||--o{ livraison_etape : auteur
+utilisateur ||--o{ facture : émet
+client ||--o{ facture : reçoit
+
+legend bottom
+  * : obligatoire   PK : clé primaire   FK : clé étrangère
+  || : un seul   o| : zéro ou un   o{ : zéro ou plusieurs   |{ : un ou plusieurs
+endlegend
+@enduml
