@@ -110,7 +110,7 @@ Le front appelle une API REST en JSON, sous `/api/v1`.
 
 1. L'utilisateur envoie son email et son mot de passe. Le back-end compare le mot de passe à une **empreinte**, jamais à un texte en clair.
 2. Il reçoit un **jeton d'accès** (JWT) valable quelques minutes. Le front le garde en mémoire.
-3. Un **jeton de renouvellement**, placé dans un cookie inaccessible au JavaScript, permet d'obtenir un nouveau jeton d'accès. Son empreinte est enregistrée en base, ce qui permet de le révoquer.
+3. Un **jeton de renouvellement**, placé dans un cookie inaccessible au JavaScript, permet d'obtenir un nouveau jeton d'accès. La base garde, pour chaque utilisateur, la date à partir de laquelle ses jetons sont valables. Une déconnexion ou un nouveau mot de passe avance cette date, ce qui révoque ses jetons de renouvellement sur tous ses appareils.
 
 Toutes les copies du back-end peuvent vérifier un jeton d'accès. Aucune session n'est donc gardée en mémoire, contrairement au CRM actuel.
 
@@ -181,8 +181,7 @@ Premières alertes : service indisponible, hausse des erreurs, pool de connexion
 |---|---|---|---|
 | Monolithe modulaire | Microservices, couches simples | Bon équilibre entre simplicité et maintenabilité | O4, O7 |
 | API REST | GraphQL | Écrans simples, solution connue et facile à superviser | O4 |
-| Jeton d'accès court et jeton de renouvellement | Session en mémoire | Permet plusieurs copies, avec déconnexion possible | O3, O5 |
-| JWT court et jeton de renouvellement | Session partagée en base | Moins de lectures en base et application mobile facilitée. Contrepartie : plus de code, et un compte bloqué garde son accès quelques minutes | O3, O5, O7 |
+| JWT court et jeton de renouvellement | Session en mémoire, session partagée en base | Permet plusieurs copies du back-end, moins de lectures en base et application mobile facilitée. Contrepartie : plus de code, et un compte bloqué garde son accès quelques minutes | O3, O5, O7 |
 | NgRx SignalStore | NgRx Store, aucun store | État partagé sans code superflu | O4, O6 |
 | Nginx devant l'API | API exposée directement | Une seule entrée, une seule adresse | O3, O5 |
 | Outils de supervision libres | Service d'un fournisseur cloud | L'hébergeur n'est pas choisi | O3 |
