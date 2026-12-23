@@ -8,6 +8,8 @@ Structure de données de la nouvelle application LiVrai. Scripts testés avec Po
 | 2 | `V1__creer_tables.sql` | Crée les tables, relations et contraintes | `livrai_migration` |
 | 3 | `V2__creer_index_et_droits.sql` | Ajoute les index et les droits de l'application | `livrai_migration` |
 
+Le fichier `scripts-sql-livrai.txt` réunit ces trois scripts pour la lecture. En cas de modification d'un script, le mettre à jour aussi.
+
 ## Installation
 
 Remplacer les deux mots de passe, puis lancer depuis ce dossier :
