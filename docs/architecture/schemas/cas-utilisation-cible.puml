@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+actor "Client" as C
+actor "Service\ncommercial" as M
+actor "Service\nLivraisons" as L
+actor "Employé\nadministrateur" as A
+rectangle "Application LiVrai" {
+  usecase "Créer son compte" as U1
+  usecase "Gérer ses informations" as U2
+  usecase "Commander une livraison" as U3
+  usecase "Suivre les livraisons\net consulter l'historique" as U4
+  usecase "Consulter les factures" as U5
+  usecase "Créer et gérer\nles comptes clients" as U6
+  usecase "Fixer le prix et\némettre une facture" as U7
+  usecase "Accepter ou refuser\nune demande" as U8
+  usecase "Mettre à jour\nl'avancement" as U9
+  usecase "Gérer les comptes\ndes employés" as U10
+}
+C -- U1
+C -- U2
+C -- U3
+C -- U4
+C -- U5
+M -- U4
+M -- U5
+M -- U6
+M -- U7
+L -- U4
+L -- U5
+L -- U7
+L -- U8
+L -- U9
+A -- U10
+legend bottom
+  Trait : l'acteur utilise la fonctionnalité
+  Tous peuvent se connecter et réinitialiser leur mot de passe
+  Un client ne voit que ses livraisons et ses factures
+endlegend
+@enduml
