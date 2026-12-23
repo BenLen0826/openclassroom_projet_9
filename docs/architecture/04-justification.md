@@ -12,25 +12,25 @@
 
 ## 2. Des constats de l'audit aux solutions
 
-| Constat de l'audit | Solution proposée | Où dans l'architecture |
-|---|---|---|
-| Connexions à la base jamais fermées | Pool limité et partagé entre les utilisateurs | Back-end, configuration |
-| Application et base prévues sur une seule machine | Conteneurs séparés, adresses fournies au démarrage, plusieurs copies du back-end | Docker |
-| Sessions en mémoire | Jeton d'accès vérifiable par toutes les copies | Module comptes |
-| Java 6 et Tomcat 8.5 non maintenus | Java 25 et Spring Boot 4.2, serveur web intégré | Back-end |
-| Aucun test | Tests des règles métier et des frontières entre modules à chaque modification | Back-end, front-end |
-| Script de base en échec | Scripts testés, puis appliqués par Flyway | `db/postgresql` |
-| Règles métier mêlées au HTTP | Couche domaine indépendante du web et de la base | Chaque module |
-| Listes chargées en entier, sans recherche | API paginée et filtrée, index | API, base |
-| Mots de passe en clair | Empreinte uniquement | `utilisateur` |
-| Page des clients ouverte à tous | Contrôle du rôle et de la propriété des données | Back-end |
-| Compte `root` écrit dans le code | Deux comptes limités, secrets fournis au démarrage | Base, Docker |
-| Refus en panne | Action dédiée dans l'API, couverte par un test | Module livraisons |
-| Colonnes décalées | Composant de tableau unique et réutilisé | Front-end, `shared` |
-| Valeurs incohérentes acceptées | Contrôles dans le formulaire, l'API et la base | Les trois niveaux |
-| Pages d'erreur techniques, aucune confirmation | Format d'erreur commun et messages après chaque action | API, front-end |
-| Ni date, ni adresse, ni unité | Adresses, date souhaitée, étapes datées, unités dans le nom des colonnes | `livraison`, `livraison_etape` |
-| Aucun journal ni suivi du service | Mesures, journaux et alertes | Supervision |
+| Constat de l'audit | Objectif | Solution proposée | Où dans l'architecture |
+|---|---|---|---|
+| Connexions à la base jamais fermées | O2 | Pool limité et partagé entre les utilisateurs | Back-end, configuration |
+| Application et base prévues sur une seule machine | O3 | Conteneurs séparés, adresses fournies au démarrage, plusieurs copies du back-end | Docker |
+| Sessions en mémoire | O3 | Jeton d'accès vérifiable par toutes les copies | Module comptes |
+| Java 6 et Tomcat 8.5 non maintenus | O4 | Java 25 et Spring Boot 4.2, serveur web intégré | Back-end |
+| Aucun test | O4 | Tests des règles métier et des frontières entre modules à chaque modification | Back-end, front-end |
+| Script de base en échec | O4 | Scripts testés, puis appliqués par Flyway | `db/postgresql` |
+| Règles métier mêlées au HTTP | O4 | Couche domaine indépendante du web et de la base | Chaque module |
+| Listes chargées en entier, sans recherche | O2 | API paginée et filtrée, index | API, base |
+| Mots de passe en clair | O5 | Empreinte uniquement | `utilisateur` |
+| Page des clients ouverte à tous | O5 | Contrôle du rôle et de la propriété des données | Back-end |
+| Compte `root` écrit dans le code | O5 | Deux comptes limités, secrets fournis au démarrage | Base, Docker |
+| Refus en panne | O6 | Action dédiée dans l'API, couverte par un test | Module livraisons |
+| Colonnes décalées | O6 | Composant de tableau unique et réutilisé | Front-end, `shared` |
+| Valeurs incohérentes acceptées | O6 | Contrôles dans le formulaire, l'API et la base | Les trois niveaux |
+| Pages d'erreur techniques, aucune confirmation | O6 | Format d'erreur commun et messages après chaque action | API, front-end |
+| Ni date, ni adresse, ni unité | O7 | Adresses, date souhaitée, étapes datées, unités dans le nom des colonnes | `livraison`, `livraison_etape` |
+| Aucun journal ni suivi du service | O3 | Mesures, journaux et alertes | Supervision |
 
 ## 3. Démarrer un prototype
 

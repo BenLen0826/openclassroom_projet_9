@@ -17,7 +17,7 @@ Le navigateur charge l'application Angular, qui appelle une API REST. Le back-en
 | Langage back-end | Java | 25 | Imposé par LiVrai ; dernière version LTS |
 | Framework back-end | Spring Boot | 4.2 | Imposé ; version stable la plus récente |
 | Frontières des modules | Spring Modulith | 2.2 | Vérifie automatiquement les dépendances entre modules |
-| Base de données | PostgreSQL | 18 | Imposé ; version éprouvée, préférée à la 19, plus récente |
+| Base de données | PostgreSQL | 18 | Imposé ; préférée à la 19, sortie en novembre 2026 et pas encore reconnue officiellement par Flyway |
 | Évolution du schéma | Flyway | Celle gérée par Spring Boot | Scripts SQL numérotés et rejouables |
 | Serveur web | Nginx | Version stable | Sert les fichiers Angular et relaie les appels à l'API |
 

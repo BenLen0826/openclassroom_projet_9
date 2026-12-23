@@ -111,7 +111,7 @@ Java 25 est retenu, car il s'agit de la dernière version LTS. Chaque bloc pourr
 Le back-end est découpé en quatre modules : **comptes, clients, livraisons et facturation**. Chaque module contient ses propres couches et ne communique avec les autres que par une interface définie.
 
 - **Pourquoi pas le monolithe en couches ?** Il conviendrait à une petite application. Avec trois profils et quatre domaines, les dépendances libres rendraient chaque évolution plus risquée, alors que LiVrai insiste sur la maintenabilité.
-- **Pourquoi pas les microservices ?** Les lenteurs constatées viennent des connexions et des listes complètes, pas du déploiement en un seul bloc. Rien ne justifie aujourd'hui leur coût d'exploitation.
+- **Pourquoi pas les microservices ?** Les lenteurs probables viennent des connexions et des listes complètes, pas du déploiement en un seul bloc. Rien ne justifie aujourd'hui leur coût d'exploitation.
 - **Contrepartie acceptée :** l'application monte en charge en entier, et les frontières entre modules doivent être respectées. Elles seront vérifiées par des tests automatiques.
 - **Porte ouverte :** si un domaine grandit beaucoup, son module pourra être extrait en service séparé.
 

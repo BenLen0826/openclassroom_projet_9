@@ -80,6 +80,6 @@ Deux comptes sont utilisés : `livrai_migration` crée la structure, `livrai_app
 
 **Reprise de l'existant**
 
-- **Clients :** l'email est repris et l'ancien nom devient la raison sociale. Le contact et l'adresse, obligatoires, devront être complétés. Ces clients ont signé un contrat : leur mode initial est « suivi ».
+- **Clients :** l'email est repris et l'ancien nom devient la raison sociale. Le contact et l'adresse, obligatoires, devront être complétés avant l'import. Ces clients ont signé un contrat : leur mode initial est « suivi ».
 - **Mots de passe :** ils ne sont pas repris. Chaque client en choisira un nouveau grâce à un lien reçu par email.
 - **Anciennes livraisons :** elles n'ont ni adresse ni date. Elles seront conservées dans une archive consultable plutôt que complétées par des valeurs inventées.
