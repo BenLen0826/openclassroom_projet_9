@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+skinparam usecase<<panne>> {
+  BackgroundColor #FEE2E2
+  BorderColor #DC2626
+}
+hide stereotype
+
+actor "Client" as C
+actor "Administrateur\nLiVrai" as A
+
+rectangle "CRM LiVrai" {
+  usecase "Passer une commande\nde livraison" as U1
+  usecase "Consulter\nses livraisons" as U2
+  usecase "Se connecter /\nse déconnecter" as U3
+  usecase "Consulter toutes\nles livraisons" as U4
+  usecase "Accepter une demande" as U5
+  usecase "Refuser une demande" as U6 <<panne>>
+  usecase "Facturer une livraison" as U7
+  usecase "Consulter les clients" as U8
+  usecase "Ajouter un client" as U9
+}
+C -- U1
+C -- U2
+C -- U3
+A -- U3
+A -- U4
+A -- U5
+A -- U6
+A -- U7
+A -- U8
+A -- U9
+
+legend bottom
+  Trait : l'acteur utilise la fonctionnalité
+  Rouge : fonctionnalité prévue mais en panne
+  La connexion est obligatoire avant toute autre action
+endlegend
+@enduml
