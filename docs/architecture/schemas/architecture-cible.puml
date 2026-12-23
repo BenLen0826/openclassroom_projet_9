@@ -1,0 +1,61 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+skinparam component<<ext>> {
+  BackgroundColor #F3F4F6
+  BorderColor #6B7280
+}
+skinparam component<<obs>> {
+  BackgroundColor #FFF7ED
+  BorderColor #EA580C
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+}
+hide stereotype
+
+component "Navigateur\n(application Angular)" as NAV <<ext>>
+
+node "Environnement Docker" {
+  node "Conteneur front" {
+    component "Nginx\n(fichiers Angular + relais /api)" as NGX
+  }
+  node "Conteneurs back (2 copies ou plus)" {
+    component "API REST\n(Spring MVC + sécurité)" as API
+    component "Modules métier\n(comptes, clients,\nlivraisons, facturation)" as MOD
+    component "Accès aux données\n(Spring Data JPA + pool)" as DATA
+  }
+  node "Conteneur base" {
+    database "PostgreSQL" as DB
+  }
+  node "Conteneurs de supervision" {
+    component "Collecteur\nOpenTelemetry" as COL <<obs>>
+    component "Prometheus (mesures)\nLoki (journaux)" as STO <<obs>>
+    component "Grafana\n(tableaux de bord, alertes)" as GRA <<obs>>
+  }
+}
+component "Service d'email" as MAIL <<ext>>
+
+NAV --> NGX : HTTPS
+NGX --> API : HTTP, /api
+API --> MOD
+MOD --> DATA
+DATA --> DB : SQL
+MOD --> MAIL : SMTP
+API --> COL : mesures, journaux
+COL --> STO
+GRA --> STO : lit
+
+legend bottom
+  Bleu : application   Vert : données   Orange : supervision   Gris : extérieur
+  Flèche : le composant de départ appelle celui d'arrivée
+endlegend
+@enduml

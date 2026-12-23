@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam componentStyle uml2
+skinparam component {
+  BackgroundColor #EEF2FF
+  BorderColor #4F46E5
+}
+component "facturation\n(prix, factures)" as F
+component "livraisons\n(commandes, suivi, historique)" as L
+component "clients\n(entreprises, adresses)" as C
+component "comptes\n(connexion, rôles)" as U
+
+F --> L : lit la livraison terminée
+F --> C : lit les informations\nde facturation
+L --> C : vérifie le client
+C --> U : crée le compte\nde connexion
+
+legend bottom
+  Flèche : le module de départ utilise l'interface publique du module d'arrivée
+  Aucune dépendance ne revient en arrière
+endlegend
+@enduml
